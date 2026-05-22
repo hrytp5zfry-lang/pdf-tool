@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>プライベートPDFツール</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>🔒 プライベートPDFツール</h1>
+      <p class="privacy-badge">ファイルは外部に送信されません。すべてブラウザ内のみで処理されます。</p>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="merge">PDF 結合</button>
+    <button class="tab-btn" data-tab="extract">ページ抽出</button>
+    <button class="tab-btn" data-tab="reorder">並べ替え</button>
+  </nav>
+
+  <main>
+
+    <!-- ===== PDF 結合 ===== -->
+    <section id="merge" class="tab-content active">
+      <div class="card">
+        <h2>PDF を結合する</h2>
+        <p class="hint">複数の PDF ファイルを選び、順番を整えてから「結合してダウンロード」を押してください。</p>
+
+        <label class="file-drop" id="merge-drop">
+          <input type="file" id="merge-input" accept="application/pdf" multiple>
+          <span>📄 ここをクリックして PDF を選択<br><small>（複数選択可）</small></span>
+        </label>
+
+        <ul id="merge-list" class="file-list"></ul>
+
+        <div class="action-row" id="merge-actions" style="display:none">
+          <button id="merge-btn" class="btn-primary">結合してダウンロード</button>
+        </div>
+        <div id="merge-status" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== ページ抽出 ===== -->
+    <section id="extract" class="tab-content">
+      <div class="card">
+        <h2>ページを抽出する</h2>
+        <p class="hint">PDF を選んで、取り出したいページを指定してください。<br>例: <code>1,3,5-8,10</code></p>
+
+        <label class="file-drop" id="extract-drop">
+          <input type="file" id="extract-input" accept="application/pdf">
+          <span>📄 ここをクリックして PDF を選択</span>
+        </label>
+
+        <div id="extract-form" style="display:none">
+          <p id="extract-info" class="file-info"></p>
+          <label class="field-label">
+            抽出するページ番号
+            <input type="text" id="extract-pages" class="text-input" placeholder="例: 1,3,5-8,10">
+          </label>
+          <div class="action-row">
+            <button id="extract-btn" class="btn-primary">抽出してダウンロード</button>
+          </div>
+        </div>
+        <div id="extract-status" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ===== 並べ替え ===== -->
+    <section id="reorder" class="tab-content">
+      <div class="card">
+        <h2>ページを並べ替える</h2>
+        <p class="hint">PDF を選ぶとページ一覧が表示されます。カードをドラッグして順番を変えてください。</p>
+
+        <label class="file-drop" id="reorder-drop">
+          <input type="file" id="reorder-input" accept="application/pdf">
+          <span>📄 ここをクリックして PDF を選択</span>
+        </label>
+
+        <div id="reorder-form" style="display:none">
+          <p id="reorder-info" class="file-info"></p>
+          <div id="page-grid" class="page-grid"></div>
+          <div class="action-row">
+            <button id="reorder-btn" class="btn-primary">並べ替えてダウンロード</button>
+          </div>
+        </div>
+        <div id="reorder-status" class="status"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>このツールはサーバーにデータを送信しません。PDFの内容は完全にプライベートです。</p>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
