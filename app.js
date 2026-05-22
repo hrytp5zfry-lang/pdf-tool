@@ -148,7 +148,9 @@ mergeBtn.addEventListener('click', async () => {
       copied.forEach(p => merged.addPage(p));
     }
     const out = await merged.save();
-    downloadBytes(out, 'merged.pdf');
+    const filename = document.getElementById('merge-filename').value.trim() || 'merged.pdf';
+    const safeFilename = filename.endsWith('.pdf') ? filename : filename + '.pdf';
+    downloadBytes(out, safeFilename);
     setStatus('merge-status', 'success', `✅ ${mergeFiles.length}ファイルを結合しました。ダウンロードを確認してください。`);
   } catch (e) {
     setStatus('merge-status', 'error', '❌ ' + e.message);

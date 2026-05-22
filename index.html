@@ -36,8 +36,14 @@
 
         <ul id="merge-list" class="file-list"></ul>
 
-        <div class="action-row" id="merge-actions" style="display:none">
-          <button id="merge-btn" class="btn-primary">結合してダウンロード</button>
+        <div id="merge-actions" style="display:none">
+          <label class="field-label" style="margin-top:16px">
+            保存するファイル名
+            <input type="text" id="merge-filename" class="text-input" value="merged.pdf">
+          </label>
+          <div class="action-row">
+            <button id="merge-btn" class="btn-primary">結合してダウンロード</button>
+          </div>
         </div>
         <div id="merge-status" class="status"></div>
       </div>
